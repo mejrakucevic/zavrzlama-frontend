@@ -43,7 +43,7 @@ export const games: Game[] = [
     tone: 'green',
     mark: '◎',
     title: 'Pogodi državu',
-    description: 'Pronađi skrivenu evropsku državu pomoću udaljenosti, smera i blizine.',
+    description: 'Pronađi skrivenu državu bilo gde na svetu pomoću udaljenosti, smera i blizine.',
   },
   {
     id: 'word',

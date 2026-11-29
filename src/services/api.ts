@@ -177,14 +177,12 @@ export interface CountryGameState {
   status: 'playing' | 'won' | 'lost'
   score: number
   answer?: string // tek kad je igra gotova
-  capital?: string
 }
 
 export interface CountryInfo {
   name: string
   iso: string // ISO 3166-1 brojčani kod, npr. "688" za Srbiju
-  capital: string
-  lat: number
+  lat: number // središte države
   lon: number
 }
 

@@ -102,8 +102,11 @@
 button.letter-tile:hover { background: #ee9f8b; }
 .letter-tile[data-used] { background: #e4dccb; color: #8a8a7c; border-style: dashed; cursor: default; }
 .longest-word-input { letter-spacing: 0.15em; text-transform: uppercase; }
+.country-map-wrap { position: relative; width: 100%; }
+.country-zoom { position: absolute; right: 8px; bottom: 8px; padding: 6px 10px; border: 1px solid var(--color-ink); background: #fffaf0; font-size: 12px; font-weight: bold; }
+.country-zoom:hover { background: var(--color-mustard); }
 .country-map { display: block; width: 100%; height: auto; border: 1px solid var(--color-ink); background: #dfe8ee; }
-.country-map-loading { display: grid; place-items: center; aspect-ratio: 600 / 480; color: #515247; font-size: 14px; }
+.country-map-loading { display: grid; place-items: center; aspect-ratio: 800 / 420; color: #515247; font-size: 14px; }
 .country-map-sea { fill: #dfe8ee; }
 .country-shape { fill: #efe9dc; stroke: #a3a394; stroke-width: 0.5; transition: fill 300ms; }
 .country-shape[data-in-game] { fill: #fffaf0; stroke: #6f6f63; }

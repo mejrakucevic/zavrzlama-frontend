@@ -125,7 +125,7 @@ function CountryGame() {
             list="country-options"
             autoComplete="off"
             aria-label="Država"
-            placeholder="Upiši evropsku državu…"
+            placeholder="Upiši državu…"
             value={input}
             onChange={(event) => setInput(event.target.value)}
             disabled={isBusy}
@@ -147,13 +147,13 @@ function CountryGame() {
 
       {game.status === 'won' && (
         <p className="redje-verdict" data-kind="hit">
-          Bravo! <strong>{game.answer}</strong> (glavni grad: {game.capital}) iz {game.guesses.length}. pokušaja.
+          Bravo! <strong>{game.answer}</strong>, pogođeno iz {game.guesses.length}. pokušaja.
           <span className="redje-points">+{game.score}</span>
         </p>
       )}
       {game.status === 'lost' && (
         <p className="redje-verdict" data-kind="miss">
-          Tražena država je bila <strong>{game.answer}</strong> (glavni grad: {game.capital}). 0 poena.
+          Tražena država je bila <strong>{game.answer}</strong> (označena na mapi). 0 poena.
         </p>
       )}
       {isOver && (
