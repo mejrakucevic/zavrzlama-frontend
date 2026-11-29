@@ -86,6 +86,17 @@
 .redje-summary-prompt { color: #515247; }
 .redje-rules { margin: 0; padding-left: 20px; text-align: left; line-height: 1.8; }
 .redje-next { margin: 0; color: #515247; }
+.target-number { margin: -8px 0 0; font: bold 72px/1 var(--font-display); letter-spacing: -2px; }
+.target-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.target-tile { padding: 14px 0; border: 2px solid var(--color-ink); background: var(--color-mustard); font: bold 22px/1 var(--font-display); }
+.target-tile:hover { background: #f3d57e; }
+.target-tile[data-used] { background: #e4dccb; color: #8a8a7c; border-style: dashed; cursor: default; }
+.target-operators { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.target-operators .word-key { width: 44px; flex: none; font-size: 18px; }
+.target-operators .word-key[data-wide] { width: auto; padding: 0 14px; font-size: 13px; }
+.target-preview { min-height: 1.6em; margin: 0; font-size: 16px; }
+.target-preview-error { color: #99412e; font-size: 14px; }
+.target-expression { font: bold 16px/1.6 monospace; }
 .leaderboard-page { max-width: 760px; margin-inline: auto; }
 .leaderboard-page .page-intro { padding-top: 48px; }
 .leaderboard-filters { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin: 8px 0 24px; }

@@ -19,6 +19,15 @@ export const games: Game[] = [
     description: 'Pet pitanja, 20 sekundi po pitanju. Što ređi tačan odgovor, to više poena.',
   },
   {
+    id: 'ciljni-broj',
+    previewPath: '/games/ciljni-broj',
+    category: 'Malo matematike',
+    tone: 'blue',
+    mark: '= ?',
+    title: 'Ciljni broj',
+    description: 'Od šest brojeva i četiri računske operacije stigni što bliže ciljnom broju.',
+  },
+  {
     id: 'longest-word',
     category: 'Složi slova',
     tone: 'coral',
