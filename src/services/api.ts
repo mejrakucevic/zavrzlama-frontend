@@ -161,6 +161,39 @@ export async function submitTargetExpression(expression: string): Promise<Target
   return data.game
 }
 
+// ----- Igra Najduža reč -----
+
+export type LongestWordState =
+  | { status: 'not-started' }
+  | { status: 'playing'; letters: string[]; remainingMs: number }
+  | {
+      status: 'finished'
+      letters: string[]
+      word: string
+      timedOut: boolean
+      score: number
+      maxLength: number
+      bestWords: string[]
+    }
+
+export async function getLongestWordToday(signal?: AbortSignal) {
+  const { data } = await api.get<{ date: string; timeLimitMs: number; game: LongestWordState }>(
+    '/games/najduza-rec/today',
+    { signal },
+  )
+  return data
+}
+
+export async function startLongestWordGame(): Promise<LongestWordState> {
+  const { data } = await api.post<{ game: LongestWordState }>('/games/najduza-rec/start')
+  return data.game
+}
+
+export async function submitLongestWord(word: string): Promise<LongestWordState> {
+  const { data } = await api.post<{ game: LongestWordState }>('/games/najduza-rec/submit', { word })
+  return data.game
+}
+
 // ----- Igra "Pogodi reč" -----
 
 // Stanje današnje partije, onako kako ga čuva server

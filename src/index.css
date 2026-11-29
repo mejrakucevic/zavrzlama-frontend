@@ -97,6 +97,11 @@
 .target-preview { min-height: 1.6em; margin: 0; font-size: 16px; }
 .target-preview-error { color: #99412e; font-size: 14px; }
 .target-expression { font: bold 16px/1.6 monospace; }
+.letter-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.letter-tile { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--color-ink); background: #e68973; font: bold 24px/1 var(--font-display); }
+button.letter-tile:hover { background: #ee9f8b; }
+.letter-tile[data-used] { background: #e4dccb; color: #8a8a7c; border-style: dashed; cursor: default; }
+.longest-word-input { letter-spacing: 0.15em; text-transform: uppercase; }
 .leaderboard-page { max-width: 760px; margin-inline: auto; }
 .leaderboard-page .page-intro { padding-top: 48px; }
 .leaderboard-filters { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin: 8px 0 24px; }

@@ -4,6 +4,7 @@ import GamesPage from './pages/GamesPage'
 import HomePage from './pages/HomePage'
 import LeaderboardPage from './pages/LeaderboardPage'
 import LoginPage from './pages/LoginPage'
+import LongestWordPage from './pages/LongestWordPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RedjeGamePage from './pages/RedjeGamePage'
 import RegisterPage from './pages/RegisterPage'
@@ -19,6 +20,7 @@ function App() {
         <Route path="games/pogodi-rec" element={<WordGamePage />} />
         <Route path="games/redje" element={<RedjeGamePage />} />
         <Route path="games/ciljni-broj" element={<TargetGamePage />} />
+        <Route path="games/najduza-rec" element={<LongestWordPage />} />
         <Route path="rang-lista" element={<LeaderboardPage />} />
         <Route path="prijava" element={<LoginPage />} />
         <Route path="registracija" element={<RegisterPage />} />

@@ -29,6 +29,7 @@ export const games: Game[] = [
   },
   {
     id: 'longest-word',
+    previewPath: '/games/najduza-rec',
     category: 'Složi slova',
     tone: 'coral',
     mark: 'A…',
