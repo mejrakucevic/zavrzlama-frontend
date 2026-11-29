@@ -7,6 +7,7 @@ import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RedjeGamePage from './pages/RedjeGamePage'
 import RegisterPage from './pages/RegisterPage'
+import TargetGamePage from './pages/TargetGamePage'
 import WordGamePage from './pages/WordGamePage'
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="games" element={<GamesPage />} />
         <Route path="games/pogodi-rec" element={<WordGamePage />} />
         <Route path="games/redje" element={<RedjeGamePage />} />
+        <Route path="games/ciljni-broj" element={<TargetGamePage />} />
         <Route path="rang-lista" element={<LeaderboardPage />} />
         <Route path="prijava" element={<LoginPage />} />
         <Route path="registracija" element={<RegisterPage />} />

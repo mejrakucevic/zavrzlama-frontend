@@ -126,6 +126,41 @@ export async function submitRedjeAnswer(answer: string) {
   return data
 }
 
+// ----- Igra Ciljni broj -----
+
+export type TargetGameState =
+  | { status: 'not-started' }
+  | { status: 'playing'; numbers: number[]; target: number; remainingMs: number }
+  | {
+      status: 'finished'
+      numbers: number[]
+      target: number
+      expression: string
+      result: number | null
+      difference: number | null
+      timedOut: boolean
+      score: number
+      solution: string
+    }
+
+export async function getTargetToday(signal?: AbortSignal) {
+  const { data } = await api.get<{ date: string; timeLimitMs: number; game: TargetGameState }>(
+    '/games/ciljni-broj/today',
+    { signal },
+  )
+  return data
+}
+
+export async function startTargetGame(): Promise<TargetGameState> {
+  const { data } = await api.post<{ game: TargetGameState }>('/games/ciljni-broj/start')
+  return data.game
+}
+
+export async function submitTargetExpression(expression: string): Promise<TargetGameState> {
+  const { data } = await api.post<{ game: TargetGameState }>('/games/ciljni-broj/submit', { expression })
+  return data.game
+}
+
 // ----- Igra "Pogodi reč" -----
 
 // Stanje današnje partije, onako kako ga čuva server
