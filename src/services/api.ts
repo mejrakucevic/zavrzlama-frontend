@@ -180,8 +180,16 @@ export interface CountryGameState {
   capital?: string
 }
 
-export async function getCountryNames(signal?: AbortSignal): Promise<string[]> {
-  const { data } = await api.get<{ countries: string[] }>('/games/pogodi-drzavu/countries', { signal })
+export interface CountryInfo {
+  name: string
+  iso: string // ISO 3166-1 brojčani kod, npr. "688" za Srbiju
+  capital: string
+  lat: number
+  lon: number
+}
+
+export async function getCountries(signal?: AbortSignal): Promise<CountryInfo[]> {
+  const { data } = await api.get<{ countries: CountryInfo[] }>('/games/pogodi-drzavu/countries', { signal })
   return data.countries
 }
 

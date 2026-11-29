@@ -1,13 +1,15 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import {
-  getCountryNames,
+  getCountries,
   getCountryToday,
   getErrorMessage,
   submitCountryGuess,
   type CompassDirection,
   type CountryGameState,
+  type CountryInfo,
 } from '../../services/api'
+import CountryMap from './CountryMap'
 
 // Smer → strelica i ime za čitače ekrana
 const DIRECTIONS: Record<CompassDirection, { arrow: string; label: string }> = {
@@ -23,7 +25,7 @@ const DIRECTIONS: Record<CompassDirection, { arrow: string; label: string }> = {
 
 function CountryGame() {
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading')
-  const [countries, setCountries] = useState<string[]>([])
+  const [countries, setCountries] = useState<CountryInfo[]>([])
   const [maxAttempts, setMaxAttempts] = useState(6)
   const [game, setGame] = useState<CountryGameState>({ guesses: [], status: 'playing', score: 0 })
   const [input, setInput] = useState('')
@@ -34,9 +36,9 @@ function CountryGame() {
   useEffect(() => {
     const controller = new AbortController()
 
-    Promise.all([getCountryNames(controller.signal), getCountryToday(controller.signal)])
-      .then(([names, today]) => {
-        setCountries(names)
+    Promise.all([getCountries(controller.signal), getCountryToday(controller.signal)])
+      .then(([list, today]) => {
+        setCountries(list)
         setMaxAttempts(today.maxAttempts)
         setGame(today.game)
         setLoadState('ready')
@@ -72,6 +74,11 @@ function CountryGame() {
 
   return (
     <div className="redje-card">
+      <CountryMap countries={countries} guesses={game.guesses} answer={game.answer} />
+      <p className="country-legend">
+        <span className="country-legend-scale" aria-hidden="true" /> daleko → blizu
+      </p>
+
       <table className="country-guesses">
         <thead>
           <tr>
@@ -125,9 +132,9 @@ function CountryGame() {
           />
           <datalist id="country-options">
             {countries
-              .filter((name) => !tried.has(name))
-              .map((name) => (
-                <option key={name} value={name} />
+              .filter((country) => !tried.has(country.name))
+              .map((country) => (
+                <option key={country.name} value={country.name} />
               ))}
           </datalist>
           <button type="submit" className="retro-button" disabled={isBusy || !input.trim()}>
