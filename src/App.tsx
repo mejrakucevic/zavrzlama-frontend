@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router'
 import MainLayout from './layouts/MainLayout'
+import CountryGamePage from './pages/CountryGamePage'
 import GamesPage from './pages/GamesPage'
 import HomePage from './pages/HomePage'
 import LeaderboardPage from './pages/LeaderboardPage'
@@ -21,6 +22,7 @@ function App() {
         <Route path="games/redje" element={<RedjeGamePage />} />
         <Route path="games/ciljni-broj" element={<TargetGamePage />} />
         <Route path="games/najduza-rec" element={<LongestWordPage />} />
+        <Route path="games/pogodi-drzavu" element={<CountryGamePage />} />
         <Route path="rang-lista" element={<LeaderboardPage />} />
         <Route path="prijava" element={<LoginPage />} />
         <Route path="registracija" element={<RegisterPage />} />

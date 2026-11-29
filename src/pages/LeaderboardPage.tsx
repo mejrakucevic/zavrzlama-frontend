@@ -16,6 +16,7 @@ const GAMES = [
   { id: 'redje', label: 'REĐE!' },
   { id: 'ciljni-broj', label: 'Ciljni broj' },
   { id: 'najduza-rec', label: 'Najduža reč' },
+  { id: 'pogodi-drzavu', label: 'Pogodi državu' },
 ]
 
 // Rezultat jednog zahteva, zajedno sa "ključem" zahteva na koji se odnosi

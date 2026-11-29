@@ -38,11 +38,12 @@ export const games: Game[] = [
   },
   {
     id: 'globe',
+    previewPath: '/games/pogodi-drzavu',
     category: 'Malo geografije',
     tone: 'green',
     mark: '◎',
     title: 'Pogodi državu',
-    description: 'Pronađi skrivenu državu koristeći tragove o udaljenosti.',
+    description: 'Pronađi skrivenu evropsku državu pomoću udaljenosti, smera i blizine.',
   },
   {
     id: 'word',
