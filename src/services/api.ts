@@ -161,6 +161,49 @@ export async function submitTargetExpression(expression: string): Promise<Target
   return data.game
 }
 
+// ----- Igra Pogodi državu -----
+
+export type CompassDirection = 'S' | 'SI' | 'I' | 'JI' | 'J' | 'JZ' | 'Z' | 'SZ'
+
+export interface CountryGuess {
+  country: string
+  distanceKm: number
+  direction: CompassDirection | null // null = pogodak
+  proximity: number // 0–100
+}
+
+export interface CountryGameState {
+  guesses: CountryGuess[]
+  status: 'playing' | 'won' | 'lost'
+  score: number
+  answer?: string // tek kad je igra gotova
+}
+
+export interface CountryInfo {
+  name: string
+  iso: string // ISO 3166-1 brojčani kod, npr. "688" za Srbiju
+  lat: number // središte države
+  lon: number
+}
+
+export async function getCountries(signal?: AbortSignal): Promise<CountryInfo[]> {
+  const { data } = await api.get<{ countries: CountryInfo[] }>('/games/pogodi-drzavu/countries', { signal })
+  return data.countries
+}
+
+export async function getCountryToday(signal?: AbortSignal) {
+  const { data } = await api.get<{ date: string; maxAttempts: number; game: CountryGameState }>(
+    '/games/pogodi-drzavu/today',
+    { signal },
+  )
+  return data
+}
+
+export async function submitCountryGuess(country: string): Promise<CountryGameState> {
+  const { data } = await api.post<{ game: CountryGameState }>('/games/pogodi-drzavu/guess', { country })
+  return data.game
+}
+
 // ----- Igra Najduža reč -----
 
 export type LongestWordState =
